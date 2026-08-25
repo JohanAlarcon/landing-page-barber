@@ -91,18 +91,49 @@ node -e "const b=require('fs').readFileSync('public/multimedia-nails/video-nails
 
 ### Precio (plan único)
 
+El precio se escribe **una sola vez**. El resto de la página lo hereda con el
+marcador `{precio}`: la cinta promocional, la pregunta frecuente y hasta la
+descripción que ve Google. Cambias este número y se actualiza todo.
+
 ```env
 REACT_APP_PLAN_1_NAME=Plan ReservaBot
-REACT_APP_PLAN_1_PRICE=40000              # se muestra como $40.000
+REACT_APP_PLAN_1_PRICE=50000              # unica fuente de la verdad
 REACT_APP_PLAN_1_FEATURES=Cosa 1|Cosa 2|Cosa 3
 REACT_APP_PLAN_1_BADGE=Primer mes GRATIS
 REACT_APP_PRICING_GUARANTEES=Primer mes gratis, sin tarjeta|Precio único: no cobramos por colaborador|Sin contratos: te retiras cuando quieras
 ```
 
 Con **un solo plan activo**, la página muestra la tarjeta protagonista
-("Mes 1: $0 → luego $40.000/mes"). Si algún día quieres varios planes,
+("Mes 1: $0 → luego $50.000/mes"). Si algún día quieres varios planes,
 activa `REACT_APP_PLAN_2_ENABLED=true` y rellena sus datos: el diseño
 cambia solo a columnas.
+
+### Marcadores reutilizables
+
+Dentro de **cualquier** texto del `.env` puedes escribir estos marcadores y se
+sustituyen solos. Sirven para no repetir un dato en varios sitios y que luego
+se te olvide cambiar uno:
+
+| Marcador | Se convierte en | Sale de |
+|---|---|---|
+| `{precio}` | `$50.000` | `REACT_APP_PLAN_1_PRICE` |
+| `{precio_num}` | `50000` | lo mismo, sin formato |
+| `{moneda}` | `COP` | `REACT_APP_CURRENCY_CODE` |
+| `{periodo}` | `/mes` | `REACT_APP_PRICE_PERIOD` |
+| `{dias_gratis}` | `30` | `REACT_APP_FREE_TRIAL_DAYS` |
+| `{marca}` | `ReservaBot` | `REACT_APP_BRAND_NAME` |
+| `{whatsapp}` | `+57 316 120 8714` | `REACT_APP_WHATSAPP_DISPLAY` |
+
+Ejemplo, tal como está hoy en el archivo:
+
+```env
+REACT_APP_PROMO_BAR_TEXT=Primer mes GRATIS|Luego solo {precio}/mes|Sin contratos
+REACT_APP_FAQ_2_A={precio} al mes, precio unico. Incluye el chatbot...
+```
+
+Un marcador que no exista se queda escrito tal cual, así que si ves un
+`{loquesea}` en la web es que está mal escrito. Hay una prueba automática
+(`npm test`) que avisa si algún marcador se queda sin resolver.
 
 ### Número de WhatsApp (canal de ventas)
 

@@ -62,9 +62,58 @@ const readEnv = (file) => {
 
 const ENV = readEnv(path.join(ROOT, '.env'));
 
+/* ------------------------------------------------------------------ */
+/*  Marcadores del .env                                                */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Valores que se escriben UNA sola vez en el .env y se reutilizan dentro
+ * de cualquier otro texto con la forma {nombre}.
+ *
+ * Es la MISMA tabla que src/config/site.js: si añades un marcador allí,
+ * añádelo también aquí, o el SEO se quedará con el texto sin resolver.
+ */
+let TOKENS = null;
+
+/** Sustituye {precio}, {dias_gratis}, {marca}… por su valor real. */
+const applyTokens = (text) => {
+  if (!TOKENS) return text;
+  return text.replace(/\{(\w+)\}/g, (match, key) => (
+    Object.prototype.hasOwnProperty.call(TOKENS, key) ? TOKENS[key] : match
+  ));
+};
+
+/** Entero a partir del valor crudo del .env (ignora puntos y símbolos). */
+const rawInt = (key) => {
+  const digits = String(ENV[key] || '').replace(/[^\d]/g, '');
+  return digits ? Number(digits) : 0;
+};
+
+/** 50000 -> "$50.000", con el símbolo y el separador del .env. */
+const money = (amount) => {
+  if (!amount) return '';
+  const symbol = String(ENV.REACT_APP_CURRENCY_SYMBOL || '$').trim();
+  const separator = String(ENV.REACT_APP_CURRENCY_THOUSANDS || '.').trim();
+  return symbol + String(Math.round(amount)).replace(/\B(?=(\d{3})+(?!\d))/g, separator);
+};
+
+TOKENS = {
+  precio: money(rawInt('REACT_APP_PLAN_1_PRICE')),
+  precio_num: String(rawInt('REACT_APP_PLAN_1_PRICE')),
+  moneda: String(ENV.REACT_APP_CURRENCY_CODE || 'COP').trim(),
+  periodo: String(ENV.REACT_APP_PRICE_PERIOD || '/mes').trim(),
+  dias_gratis: String(rawInt('REACT_APP_FREE_TRIAL_DAYS')),
+  marca: String(ENV.REACT_APP_BRAND_NAME || 'ReservaBot').trim(),
+  whatsapp: String(ENV.REACT_APP_WHATSAPP_DISPLAY || '').trim(),
+};
+
+/* ------------------------------------------------------------------ */
+/*  Lectores                                                           */
+/* ------------------------------------------------------------------ */
+
 const str = (key, fallback = '') => {
   const value = (ENV[key] || '').trim();
-  return value === '' ? fallback : value;
+  return applyTokens(value === '' ? fallback : value);
 };
 const num = (key, fallback = 0) => {
   const parsed = Number(str(key, '').replace(/[^\d.-]/g, ''));
@@ -164,13 +213,13 @@ const demos = {
 };
 
 /** Videos de las dos verticales, con su rol y su carátula. */
-const ROLE_NAMES = { CLIENT: 'CLIENT', ADMIN: 'ADMIN', STAFF: 'STAFF' };
+const ROLES = ['CLIENT', 'ADMIN', 'STAFF'];
 const videos = [];
 for (const vertical of ['BARBER', 'NAILS']) {
   if (!bool(`REACT_APP_VERTICAL_${vertical}_ENABLED`, true)) continue;
   const label = str(`REACT_APP_VERTICAL_${vertical}_LABEL`, vertical);
 
-  for (const role of Object.keys(ROLE_NAMES)) {
+  for (const role of ROLES) {
     const url = str(`REACT_APP_VERTICAL_${vertical}_VIDEO_${role}`, '');
     if (!url) continue;
 
@@ -287,7 +336,7 @@ graph.push({
         availability: 'https://schema.org/InStock',
         url: `${SITE}/#pricing`,
         ...(plan.freeTrial
-          ? { description: `Primer mes gratis (${plan.freeTrialDays} días), luego ${plan.price} ${plan.currency} al mes. Sin contratos.` }
+          ? { description: `Primer mes gratis (${plan.freeTrialDays} días), luego ${money(plan.price)} ${plan.currency} al mes. Sin contratos.` }
           : null),
       },
     }
@@ -369,8 +418,8 @@ if (features.items.length) {
 
 if (plan.name && plan.price > 0) {
   const priceText = plan.freeTrial
-    ? `Primer mes gratis y luego $${plan.price.toLocaleString('es-CO')} ${plan.currency} al mes, precio único sin contratos.`
-    : `$${plan.price.toLocaleString('es-CO')} ${plan.currency} al mes.`;
+    ? `Primer mes gratis y luego ${money(plan.price)} ${plan.currency} al mes, precio único sin contratos.`
+    : `${money(plan.price)} ${plan.currency} al mes.`;
   noscriptParts.push(section(
     plain(str('REACT_APP_PRICING_TITLE', 'Precio')),
     `<p>${escapeHtml(priceText)}</p>`
@@ -417,18 +466,25 @@ if (!SITE) {
 
 let html = fs.readFileSync(indexPath, 'utf8');
 
+/*
+ * Ojo: se usa una función como reemplazo en todos los replace() de abajo.
+ * Con una cadena, JavaScript interpreta $&, $' y $` como secuencias
+ * especiales, y cualquier precio con "$" destrozaría el archivo.
+ */
+
 // 1. Datos estructurados antes de </head>
-html = html.replace(
-  '</head>',
-  `<script type="application/ld+json">${jsonLd}</script></head>`
-);
+html = html.replace('</head>', () => `<script type="application/ld+json">${jsonLd}</script></head>`);
 
 // 2. Contenido para rastreadores: sustituye el <noscript> de aviso de CRA
-html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, noscript);
+html = html.replace(/<noscript>Necesitas[\s\S]*?<\/noscript>/, () => noscript);
+
+// 3. Resuelve los marcadores {precio}, {dias_gratis}… que hayan quedado
+//    en las metas al sustituir CRA los %REACT_APP_*%
+html = applyTokens(html);
 
 fs.writeFileSync(indexPath, html);
 
-// 3. sitemap.xml con la fecha real de la compilación
+// 4. sitemap.xml con la fecha real de la compilación
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(
   path.join(BUILD, 'sitemap.xml'),
@@ -444,7 +500,7 @@ fs.writeFileSync(
 `
 );
 
-// 4. robots.txt con el dominio correcto
+// 5. robots.txt con el dominio correcto
 fs.writeFileSync(
   path.join(BUILD, 'robots.txt'),
   `User-agent: *
@@ -456,9 +512,9 @@ Sitemap: ${SITE}/sitemap.xml
 
 const kb = (n) => `${(n / 1024).toFixed(1)} kB`;
 console.log('\n[seo] Listo:');
-console.log(`  · contenido para rastreadores  ${kb(noscript.length)} (antes: 52 caracteres)`);
+console.log(`  · contenido para rastreadores  ${kb(noscript.length)}`);
 console.log(`  · datos estructurados          ${graph.length} entidades, ${kb(jsonLd.length)}`);
-console.log(`      ${graph.map((g) => g['@type']).join(', ')}`);
 console.log(`  · preguntas frecuentes         ${faq.items.length}`);
 console.log(`  · videos declarados            ${videos.length}`);
+console.log(`  · marcadores resueltos         precio=${TOKENS.precio}  dias_gratis=${TOKENS.dias_gratis}`);
 console.log(`  · sitemap.xml y robots.txt     ${SITE}\n`);

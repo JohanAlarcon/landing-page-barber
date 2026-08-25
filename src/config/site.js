@@ -40,12 +40,28 @@ if (ENV.NODE_ENV !== 'production' && !Object.keys(ENV).some((key) => key.startsW
 /*  Lectores primitivos                                               */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Marcadores reutilizables dentro del .env (ver TOKENS más abajo).
+ * Se rellena en cuanto se conocen el precio y los días de prueba; hasta
+ * entonces los textos se devuelven tal cual, que es justo lo que hace falta
+ * para poder leer el símbolo de moneda sin caer en una referencia circular.
+ */
+let TOKENS = null;
+
+/** Sustituye {precio}, {dias_gratis}, {marca}… por su valor real. */
+const applyTokens = (text) => {
+  if (!TOKENS) return text;
+  return text.replace(/\{(\w+)\}/g, (match, key) => (
+    Object.prototype.hasOwnProperty.call(TOKENS, key) ? TOKENS[key] : match
+  ));
+};
+
 /** Texto plano. Devuelve `fallback` si la variable está vacía o ausente. */
 const str = (key, fallback = '') => {
   const raw = ENV[key];
-  if (raw === undefined || raw === null) return fallback;
+  if (raw === undefined || raw === null) return applyTokens(fallback);
   const value = String(raw).trim();
-  return value === '' ? fallback : value;
+  return applyTokens(value === '' ? fallback : value);
 };
 
 /** Número. Acepta "40000", "40.000" y "40,000". */
@@ -144,6 +160,38 @@ export const formatPrice = (value) => {
     .toString()
     .replace(/\B(?=(\d{3})+(?!\d))/g, THOUSANDS);
   return `${CURRENCY_SYMBOL}${grouped}`;
+};
+
+/* ------------------------------------------------------------------ */
+/*  Marcadores del .env                                                */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Valores que se escriben UNA sola vez y se reutilizan dentro de cualquier
+ * otro texto del .env con la forma {nombre}. Así el precio vive en un único
+ * sitio y la cinta promocional, las preguntas y el SEO lo heredan solos.
+ *
+ * Se leen del ENV en crudo (no con str) para no depender del orden en que
+ * se construye la configuración.
+ *
+ * Si cambias esta tabla, actualiza también scripts/seo.js, que repite la
+ * misma lógica al generar el SEO fuera de React.
+ */
+const rawInt = (key) => {
+  const digits = String(ENV[key] || '').replace(/[^\d]/g, '');
+  return digits ? Number(digits) : 0;
+};
+
+TOKENS = {
+  // Precio del plan 1, ya formateado:  50000 -> "$50.000"
+  precio: formatPrice(rawInt('REACT_APP_PLAN_1_PRICE')),
+  // El mismo precio en crudo, sin símbolo ni separadores
+  precio_num: String(rawInt('REACT_APP_PLAN_1_PRICE')),
+  moneda: String(ENV.REACT_APP_CURRENCY_CODE || 'COP').trim(),
+  periodo: String(ENV.REACT_APP_PRICE_PERIOD || '/mes').trim(),
+  dias_gratis: String(rawInt('REACT_APP_FREE_TRIAL_DAYS')),
+  marca: String(ENV.REACT_APP_BRAND_NAME || 'ReservaBot').trim(),
+  whatsapp: String(ENV.REACT_APP_WHATSAPP_DISPLAY || '').trim(),
 };
 
 /* ------------------------------------------------------------------ */
