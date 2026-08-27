@@ -522,19 +522,24 @@ export const monthlyPriceFor = (price, billing) => {
 
 /* -------------------- Testimonios / FAQ / Footer ------------------- */
 
-const testimonials = {
-  enabled: bool('REACT_APP_TESTIMONIALS_ENABLED', true),
-  eyebrow: str('REACT_APP_TESTIMONIALS_EYEBROW', ''),
-  title: str('REACT_APP_TESTIMONIALS_TITLE', ''),
+/**
+ * "Lo que vas a lograr": el cambio concreto en el negocio, contado como
+ * antes / ahora. Ocupa el lugar de los testimonios mientras no haya reseñas
+ * reales de clientes que podamos citar con nombre y apellido.
+ */
+const outcomes = {
+  enabled: bool('REACT_APP_OUTCOMES_ENABLED', true),
+  eyebrow: str('REACT_APP_OUTCOMES_EYEBROW', ''),
+  title: str('REACT_APP_OUTCOMES_TITLE', ''),
+  subtitle: str('REACT_APP_OUTCOMES_SUBTITLE', ''),
   items: collect(4, (i) => {
-    const text = str(`REACT_APP_TESTIMONIAL_${i}_TEXT`, '');
-    if (!text) return null;
+    const title = str(`REACT_APP_OUTCOME_${i}_TITLE`, '');
+    if (!title) return null;
     return {
-      name: str(`REACT_APP_TESTIMONIAL_${i}_NAME`, ''),
-      role: str(`REACT_APP_TESTIMONIAL_${i}_ROLE`, ''),
-      text,
-      rating: Math.min(Math.max(num(`REACT_APP_TESTIMONIAL_${i}_RATING`, 5), 0), 5),
-      avatar: asset(str(`REACT_APP_TESTIMONIAL_${i}_AVATAR`, '')),
+      icon: str(`REACT_APP_OUTCOME_${i}_ICON`, 'check'),
+      title,
+      before: str(`REACT_APP_OUTCOME_${i}_BEFORE`, ''),
+      after: str(`REACT_APP_OUTCOME_${i}_AFTER`, ''),
     };
   }),
 };
@@ -585,7 +590,7 @@ const site = {
   features,
   steps,
   pricing,
-  testimonials,
+  outcomes,
   faq,
   navLinks,
   footer,

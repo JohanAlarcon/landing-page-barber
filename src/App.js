@@ -10,7 +10,7 @@ import VideoShowcase from './components/VideoShowcase';
 import HowItWorks from './components/HowItWorks';
 import Features from './components/Features';
 import Pricing from './components/Pricing';
-import Testimonials from './components/Testimonials';
+import Outcomes from './components/Outcomes';
 import FAQ from './components/FAQ';
 import CTA from './components/CTA';
 import Footer from './components/Footer';
@@ -95,7 +95,7 @@ export default function App() {
         <HowItWorks />
         <Features />
         <Pricing />
-        <Testimonials />
+        <Outcomes />
         <FAQ />
         <CTA />
       </Box>

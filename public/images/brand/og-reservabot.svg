@@ -88,22 +88,25 @@
     <circle cx="791" cy="128" r="3.5" fill="#22DE7A" />
     <text class="t" x="802" y="133" font-size="12" fill="#93AABD">en línea</text>
 
-    <rect x="736" y="180" width="252" height="46" rx="16" fill="#FFFFFF" fill-opacity="0.08" />
-    <text class="t" x="754" y="209" font-size="15" font-weight="500" fill="#E4EDF5">Hola 👋 Quiero manicure hoy</text>
+    <rect x="736" y="172" width="240" height="46" rx="16" fill="#FFFFFF" fill-opacity="0.08" />
+    <text class="t" x="754" y="201" font-size="15" font-weight="500" fill="#E4EDF5">Hola 👋 Quiero una cita</text>
 
-    <rect x="794" y="242" width="310" height="46" rx="16" fill="#12B45F" />
-    <text class="t" x="812" y="271" font-size="15" font-weight="500" fill="#EAFFF4">¡Claro! Tengo 3:00 y 5:30 pm ✨</text>
+    <rect x="794" y="232" width="310" height="46" rx="16" fill="#12B45F" />
+    <text class="t" x="812" y="261" font-size="15" font-weight="500" fill="#EAFFF4">¡Claro! ¿Qué servicio deseas? ✨</text>
 
-    <rect x="736" y="304" width="118" height="42" rx="16" fill="#FFFFFF" fill-opacity="0.08" />
-    <text class="t" x="754" y="331" font-size="15" font-weight="500" fill="#E4EDF5">3:00 pm</text>
+    <rect x="736" y="292" width="130" height="42" rx="16" fill="#FFFFFF" fill-opacity="0.08" />
+    <text class="t" x="754" y="319" font-size="15" font-weight="500" fill="#E4EDF5">Manicure</text>
 
-    <rect x="794" y="362" width="310" height="76" rx="16" fill="#12B45F" />
-    <path d="M814 390 L820 396 L832 382" fill="none" stroke="#EAFFF4" stroke-width="4" stroke-linecap="round"
+    <rect x="794" y="348" width="310" height="46" rx="16" fill="#12B45F" />
+    <text class="t" x="812" y="377" font-size="15" font-weight="500" fill="#EAFFF4">Tengo hoy 3:00 pm y 5:30 pm</text>
+
+    <rect x="794" y="408" width="310" height="76" rx="16" fill="#12B45F" />
+    <path d="M814 436 L820 442 L832 428" fill="none" stroke="#EAFFF4" stroke-width="4" stroke-linecap="round"
       stroke-linejoin="round" />
-    <text class="t" x="844" y="396" font-size="15" font-weight="800" fill="#EAFFF4">Cita confirmada</text>
-    <text class="t" x="814" y="424" font-size="14" font-weight="500" fill="#EAFFF4">Hoy 3:00 pm · Manicure</text>
+    <text class="t" x="844" y="442" font-size="15" font-weight="800" fill="#EAFFF4">Cita confirmada</text>
+    <text class="t" x="814" y="470" font-size="14" font-weight="500" fill="#EAFFF4">Hoy 3:00 pm · Manicure</text>
 
-    <rect x="794" y="454" width="310" height="46" rx="16" fill="#12B45F" />
-    <text class="t" x="812" y="483" font-size="15" font-weight="500" fill="#EAFFF4">Te recordaré 2 h antes ⏰</text>
+    <rect x="794" y="498" width="310" height="46" rx="16" fill="#12B45F" />
+    <text class="t" x="812" y="527" font-size="15" font-weight="500" fill="#EAFFF4">Te enviaré un recordatorio ⏰</text>
   </g>
 </svg>

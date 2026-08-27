@@ -161,11 +161,15 @@ botón flotante (escritorio) y barra fija inferior (celular).
 | 2 | Hero (chatbot animado) | — |
 | 3 | La app en video (roles × rubros) | `REACT_APP_VERTICAL_*_ENABLED=false` |
 | 4 | Cómo funciona (3 pasos) | vaciar los `STEP_n_TITLE` |
-| 5 | Funciones (6) | vaciar los `FEATURE_n_TITLE` |
+| 5 | Funciones (8) | vaciar los `FEATURE_n_TITLE` |
 | 6 | Precio único | apagar el plan |
-| 7 | Testimonios | `REACT_APP_TESTIMONIALS_ENABLED=false` |
+| 7 | Lo que vas a lograr (antes / ahora) | `REACT_APP_OUTCOMES_ENABLED=false` |
 | 8 | Preguntas frecuentes | vaciar los `FAQ_n_Q` |
 | 9 | Cierre + pie de página | — |
+
+Las páginas legales (`/legal/terminos.html` y `/legal/privacidad.html`) son
+archivos estáticos que viven en `public/legal/`. No pasan por React: se editan
+como HTML normal y comparten estilos en `public/legal/legal.css`.
 
 En **celular** además: barra de CTA fija abajo (aparece al hacer scroll) y
 el botón flotante de WhatsApp solo se muestra de tablet hacia arriba.
@@ -244,8 +248,26 @@ public/multimedia-barber/  ← videos de barbería (cliente, admin, barberos)
 public/multimedia-nails/   ← videos de uñas (cliente, admin, manicuristas)
 public/images/brand/       ← logo, isotipo e imagen para redes
 public/images/posters/     ← carátulas de los videos del cliente
+public/legal/              ← términos y privacidad (HTML estático + legal.css)
 ```
 
-> La imagen para redes (`og-reservabot.svg`) está en SVG. Facebook y WhatsApp
-> no siempre leen SVG en las vistas previas: cuando puedas, expórtala a
-> JPG/PNG de 1200×630 y apunta `REACT_APP_SEO_OG_IMAGE` al archivo nuevo.
+### La imagen que se ve al compartir el link
+
+`public/images/brand/og-reservabot.png` (1200×630) es la que leen WhatsApp,
+Facebook y X. **Tiene que ser PNG o JPG: esas redes no renderizan SVG.**
+
+El diseño se edita en `og-reservabot.svg`, que es el original. Después de
+cambiarlo hay que volver a exportar el PNG. La forma más rápida, sin instalar
+nada, es usar Chrome desde la terminal (una sola línea):
+
+```powershell
+chrome --headless=new --window-size=1200,630 --force-device-scale-factor=1 --hide-scrollbars --screenshot=og-reservabot.png "file:///ruta/al/og-reservabot.svg"
+```
+
+Si el texto no sale con la tipografía Montserrat, es porque el SVG abierto
+solo no puede descargar fuentes: en ese caso ábrelo dentro de un HTML que
+enlace Google Fonts y toma la captura de ese HTML.
+
+Cuando cambies la imagen, pide a Facebook que refresque su caché en
+<https://developers.facebook.com/tools/debug/>, o el link seguirá mostrando la
+vista previa vieja.

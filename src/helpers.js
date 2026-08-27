@@ -40,13 +40,3 @@ export const toEmbedUrl = (url, type = 'iframe') => {
 
   return value;
 };
-
-/** Iniciales de un nombre, para los avatares de testimonios. */
-export const initialsOf = (name = '') =>
-  name
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((word) => word[0])
-    .join('')
-    .toUpperCase();
