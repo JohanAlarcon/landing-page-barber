@@ -1,0 +1,190 @@
+/* Estilos compartidos por las páginas legales de ReservaBot.
+   Son páginas estáticas: no dependen de React ni del .env. */
+
+:root {
+  --bg: #08131F;
+  --bg-deep: #050D16;
+  --surface: #0F2233;
+  --text: #F2F7FA;
+  --muted: #93AABD;
+  --green: #22DE7A;
+  --line: rgba(255, 255, 255, 0.09);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- Encabezado ---------- */
+
+.top {
+  background: var(--bg-deep);
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0;
+}
+
+.top .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: Montserrat, 'Segoe UI', sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand img {
+  height: 34px;
+  width: auto;
+}
+
+.back {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.92rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 16px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.back:hover {
+  color: var(--green);
+  border-color: rgba(34, 222, 122, 0.45);
+}
+
+/* ---------- Contenido ---------- */
+
+/* Lleva la clase .wrap, así que el selector necesita esa misma fuerza
+   para que el padding lateral no le borre el de arriba y abajo. */
+main.wrap {
+  padding: 48px 20px 72px;
+}
+
+h1 {
+  font-family: Montserrat, 'Segoe UI', sans-serif;
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+h2 {
+  font-family: Montserrat, 'Segoe UI', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 44px 0 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  font-family: Montserrat, 'Segoe UI', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  margin: 26px 0 8px;
+  color: var(--green);
+}
+
+p,
+li {
+  color: #D5E1EB;
+}
+
+a {
+  color: var(--green);
+}
+
+ul {
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+strong {
+  color: var(--text);
+}
+
+.updated {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 8px;
+}
+
+.lead {
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin-bottom: 36px;
+}
+
+/* Tarjeta para resúmenes y avisos destacados */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px 24px;
+  margin: 28px 0;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.card :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Pie ---------- */
+
+.foot {
+  border-top: 1px solid var(--line);
+  background: var(--bg-deep);
+  padding: 32px 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.foot a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.foot a:hover {
+  color: var(--green);
+}
+
+.foot .links {
+  margin-bottom: 10px;
+}
+
+.foot .links a {
+  margin: 0 10px;
+}
