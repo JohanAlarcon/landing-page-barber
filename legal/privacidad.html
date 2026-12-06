@@ -28,7 +28,7 @@
 
   <main class="wrap">
     <h1>Política de privacidad y tratamiento de datos personales</h1>
-    <p class="updated">Última actualización: 27 de agosto de 2026</p>
+    <p class="updated">Última actualización: 5 de diciembre de 2026</p>
     <p class="lead">Aquí te contamos, en palabras sencillas, qué datos personales maneja ReservaBot, para qué los usamos, con quién los compartimos y cómo puedes pedirnos que los consultemos, los corrijamos o los borremos.</p>
 
     <div class="card">
@@ -38,6 +38,7 @@
         <li>De los clientes finales guardamos lo mínimo para agendar: nombre, celular e historial de citas. No pedimos cédula, ni dirección, ni correo.</li>
         <li>No guardamos números de tarjeta ni datos bancarios. Solo anotamos, como texto, si la cita se pagó en efectivo, Nequi, transferencia o membresía prepagada (cuando la cita se descuenta de un paquete que el cliente ya había comprado).</li>
         <li>No vendemos datos, no los alquilamos y no los usamos para publicidad de terceros.</li>
+        <li>Si en un celular Android autorizas a ReservaBot con tu Google Calendar, solo creamos, movemos o borramos los eventos de tus citas. No vemos ni tocamos nada más de tu cuenta de Google.</li>
         <li>Nuestra página web pública no usa cookies ni herramientas de analítica; solo carga las tipografías desde Google.</li>
         <li>Puedes escribirnos a <a href="mailto:johandarioalarcon@gmail.com"><strong>johandarioalarcon@gmail.com</strong></a> para conocer, actualizar, corregir o eliminar tus datos.</li>
       </ul>
@@ -100,6 +101,7 @@
       <li>Un identificador aleatorio (UUID) que se guarda en el navegador del cliente.</li>
       <li>La suscripción a notificaciones push del navegador, solo si el cliente la autoriza.</li>
       <li>Si el negocio le vende un paquete o membresía prepagada: el nombre del plan, el valor pagado, el medio de pago y los servicios que va usando.</li>
+      <li>Si el cliente lo autoriza desde un celular Android: la autorización de Google Calendar (guardada cifrada) y el identificador de los eventos de sus citas. Ver la sección 7.</li>
       <li>El punto en el que quedó su conversación en el chat (por ejemplo, qué servicio ya eligió), para poder retomar donde iba.</li>
       <li>Una marca interna que el negocio puede activar si decide bloquear a un cliente que abusa del agendamiento.</li>
     </ul>
@@ -144,21 +146,38 @@
     </ul>
     <p>Las notificaciones son solo sobre citas. No las usamos para enviar publicidad de ReservaBot.</p>
 
-    <h2>7. Con quién compartimos los datos</h2>
+    <h2>7. Google Calendar (datos de tu cuenta de Google)</h2>
+    <p>En celulares Android, después de agendar, el cliente final puede tocar <strong>«Que Google Calendar me recuerde la cita»</strong>. Solo si lo toca y da su permiso en la pantalla de Google, ReservaBot se conecta a su Google Calendar. Si no lo hace, su cita queda agendada igual y no se conecta nada.</p>
+    <ul>
+      <li><strong>Qué permiso pedimos:</strong> el que Google llama «ver y editar eventos en tus calendarios». Es el permiso de Google que permite crear un evento con sus recordatorios.</li>
+      <li><strong>Para qué lo usamos:</strong> únicamente para crear en tu calendario un evento por cada cita que agendas en el negocio (con fecha, hora, lugar, descripción y recordatorios), actualizar ese mismo evento si la cita se reprograma y borrarlo si se cancela.</li>
+      <li><strong>Qué no hacemos:</strong> no leemos, no listamos, no modificamos ni borramos ningún otro evento de tus calendarios. No accedemos a tu correo, a tus contactos ni a ningún otro dato de tu cuenta de Google.</li>
+      <li><strong>Qué guardamos:</strong> la autorización que entrega Google, guardada cifrada, y el identificador de cada evento que creamos, para poder actualizarlo o borrarlo si la cita cambia. No guardamos copias de tu calendario.</li>
+      <li><strong>Con quién lo compartimos:</strong> con nadie. La información obtenida de Google no se vende, no se usa para publicidad, no se transfiere a terceros y nadie de ReservaBot la lee, salvo que tú lo autorices para ayudarte con un problema, por razones de seguridad o porque la ley lo exija.</li>
+      <li><strong>Cómo retirar el permiso:</strong> cuando quieras, desde <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Desde ese momento ReservaBot ya no puede agregar ni cambiar eventos en tu calendario, y la autorización guardada se borra en cuanto el sistema detecta que ya no es válida. Los eventos que ya se crearon quedan en tu calendario y puedes borrarlos tú. También puedes escribirnos para que la eliminemos de inmediato.</li>
+    </ul>
+    <div class="card">
+      <p>El uso y la transferencia a cualquier otra aplicación de la información recibida de las API de Google por parte de ReservaBot cumplirá con la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Datos del Usuario de los Servicios de API de Google</a>, incluidos los requisitos de Uso Limitado.</p>
+      <p lang="en"><em>ReservaBot's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</em></p>
+    </div>
+
+    <h2>8. Con quién compartimos los datos</h2>
     <p><strong>No vendemos datos personales. No los alquilamos. No los entregamos a anunciantes ni los usamos para publicidad de terceros.</strong></p>
     <p>Los datos se comparten únicamente con quienes son necesarios para que el servicio funcione:</p>
     <ul>
       <li><strong>Proveedor de alojamiento e infraestructura en la nube:</strong> es el servidor donde vive la aplicación y la base de datos. Sin él, el software no puede funcionar.</li>
       <li><strong>Servicio de mensajería del navegador:</strong> para que llegue una notificación push, el aviso pasa por el servicio de mensajería del navegador que use la persona (por ejemplo, el de Google para Chrome o el de Mozilla para Firefox). Es la única forma técnica de entregar este tipo de avisos.</li>
+      <li><strong>Google (Google Calendar):</strong> solo si el cliente final lo autoriza, para crear, mover o borrar en su propio calendario los eventos de sus citas. Ver la sección 7.</li>
       <li><strong>Autoridades competentes:</strong> cuando exista una orden judicial o un requerimiento legal que nos obligue a entregar información.</li>
     </ul>
     <p>Como el servicio funciona en la nube, la información puede quedar guardada en servidores ubicados fuera de Colombia. Al usar ReservaBot, el negocio acepta que sus datos salgan del país para este único fin: que el sistema funcione. No se usan para nada más.</p>
 
-    <h2>8. Por cuánto tiempo guardamos los datos</h2>
+    <h2>9. Por cuánto tiempo guardamos los datos</h2>
     <ul>
       <li>Los datos del negocio y de sus clientes se conservan mientras el negocio tenga el servicio activo, porque son su historial de trabajo: agenda, reportes, comisiones y clientes.</li>
       <li>Si el negocio deja de usar ReservaBot, conservamos su información durante <strong>sesenta (60) días</strong> para que pueda volver o pedir una copia. Cumplido ese plazo, o antes si el negocio lo solicita por escrito, eliminamos la información de nuestros sistemas de forma manual, salvo lo que una norma legal, contable o tributaria nos obligue a conservar.</li>
       <li>El negocio puede pedirnos en cualquier momento la eliminación de la información de su cuenta escribiendo a <a href="mailto:johandarioalarcon@gmail.com">johandarioalarcon@gmail.com</a>.</li>
+      <li>La autorización de Google Calendar se conserva hasta que el cliente la retire o hasta que se elimine su registro de cliente.</li>
       <li>Las direcciones IP usadas como protección anti-abuso se manejan de forma temporal y no se conservan como un historial de navegación.</li>
       <li>Podemos conservar cierta información por más tiempo cuando una norma legal, contable o tributaria nos obligue a hacerlo.</li>
     </ul>
@@ -168,7 +187,7 @@
       <p>Antes de retirarte del servicio, escríbenos al WhatsApp o al correo de contacto y te enviamos una copia de la información de tu negocio (clientes, citas y reportes). La entrega es manual, así que pídela con algunos días de anticipación.</p>
     </div>
 
-    <h2>9. Medidas de seguridad</h2>
+    <h2>10. Medidas de seguridad</h2>
     <p>Aplicamos <strong>medidas razonables de seguridad</strong> para proteger la información, acordes con el tamaño y el tipo de servicio que prestamos:</p>
     <ul>
       <li><strong>Conexión cifrada (HTTPS):</strong> la información viaja protegida entre el navegador y el servidor.</li>
@@ -180,7 +199,7 @@
     <p>Queremos ser honestos: ningún sistema en internet es 100% infalible, y no tenemos certificaciones internacionales de seguridad. Hacemos lo razonable y lo mantenemos actualizado, pero no prometemos lo que no podemos garantizar. Si llegara a ocurrir un incidente que afecte datos personales, avisaremos a los negocios afectados y a las autoridades cuando la ley lo exija.</p>
     <p>El negocio también tiene su parte: debe cuidar su contraseña de administrador, no compartirla, y asignar los PIN de sus profesionales con responsabilidad.</p>
 
-    <h2>10. Tus derechos como titular de los datos</h2>
+    <h2>11. Tus derechos como titular de los datos</h2>
     <p>De acuerdo con la Ley 1581 de 2012, el Decreto 1074 de 2015 y, donde aplique, la Ley 1266 de 2008, toda persona cuyos datos estén en el sistema tiene derecho a:</p>
     <ul>
       <li><strong>Conocer</strong> qué datos tuyos existen y cómo se están usando.</li>
@@ -192,7 +211,7 @@
       <li>Ser informado, si lo pide, sobre el uso que se le ha dado a sus datos.</li>
     </ul>
 
-    <h2>11. Cómo ejercer tus derechos</h2>
+    <h2>12. Cómo ejercer tus derechos</h2>
     <p>Escríbenos a <a href="mailto:johandarioalarcon@gmail.com"><strong>johandarioalarcon@gmail.com</strong></a> indicando:</p>
     <ul>
       <li>Tu nombre completo y un dato de contacto para responderte.</li>
@@ -207,20 +226,20 @@
     <p>Si eres cliente final de una barbería o salón, recuerda que el responsable de tus datos es <strong>ese negocio</strong>. Puedes dirigirte directamente a él, y también a nosotros: si nos escribes, trasladaremos tu solicitud al negocio o la atenderemos siguiendo sus instrucciones, y te avisaremos.</p>
     <p>Si consideras que tu solicitud no fue atendida como debía, puedes presentar una queja ante la <strong>Superintendencia de Industria y Comercio (SIC)</strong>, que es la autoridad de protección de datos en Colombia. Antes de acudir a la SIC, la ley pide que hayas agotado el trámite de reclamo directamente con el responsable o el encargado.</p>
 
-    <h2>12. Datos de menores de edad</h2>
+    <h2>13. Datos de menores de edad</h2>
     <p>ReservaBot no está dirigido a menores de edad y no busca recoger sus datos directamente.</p>
     <p>Sabemos que en una barbería es normal que agenden citas para niños. En ese caso, quien registra la cita es el negocio o el adulto acompañante, y <strong>es el negocio quien debe contar con la autorización de los padres o representantes legales del menor</strong>, respetando el interés superior del niño y sus derechos fundamentales, como lo exige la Ley 1581 de 2012.</p>
     <p>Si detectamos que se registraron datos de un menor sin la autorización debida y se nos informa, procederemos a eliminarlos.</p>
 
-    <h2>13. Autorización</h2>
+    <h2>14. Autorización</h2>
     <p>Al usar el chat de reservas, el cliente final autoriza al negocio y a ReservaBot, en calidad de encargado, a tratar sus datos para las finalidades descritas en esta política. Al contratar el servicio, el negocio autoriza a ReservaBot a tratar sus datos y los de su equipo para prestarle el servicio.</p>
     <p>La autorización se puede revocar en cualquier momento por el correo indicado, salvo que exista un deber legal o contractual que obligue a conservar la información.</p>
 
-    <h2>14. Cambios en esta política</h2>
+    <h2>15. Cambios en esta política</h2>
     <p>Podemos actualizar esta política cuando cambie el producto, la ley o la forma en que trabajamos. La versión vigente siempre estará publicada en <a href="https://reservabot.online/legal/privacidad.html">https://reservabot.online/legal/privacidad.html</a>, con su fecha de última actualización al inicio.</p>
     <p>Si el cambio es importante y afecta la forma en que tratamos los datos, avisaremos a los negocios contratantes por el correo o el WhatsApp registrado. Seguir usando el servicio después del aviso significa que aceptas la versión actualizada.</p>
 
-    <h2>15. Contacto</h2>
+    <h2>16. Contacto</h2>
     <p>Para cualquier duda, solicitud o reclamo sobre datos personales:</p>
     <ul>
       <li><strong>Correo:</strong> <a href="mailto:johandarioalarcon@gmail.com">johandarioalarcon@gmail.com</a></li>
