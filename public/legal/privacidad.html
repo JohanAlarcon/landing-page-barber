@@ -38,7 +38,7 @@
         <li>De los clientes finales guardamos lo mínimo para agendar: nombre, celular e historial de citas. No pedimos cédula, ni dirección, ni correo.</li>
         <li>No guardamos números de tarjeta ni datos bancarios. Solo anotamos, como texto, si la cita se pagó en efectivo, Nequi, transferencia o membresía prepagada (cuando la cita se descuenta de un paquete que el cliente ya había comprado).</li>
         <li>No vendemos datos, no los alquilamos y no los usamos para publicidad de terceros.</li>
-        <li>Si en un celular Android autorizas a ReservaBot con tu Google Calendar, solo creamos, movemos o borramos los eventos de tus citas. No vemos ni tocamos nada más de tu cuenta de Google.</li>
+        <li>Si desde tu celular autorizas a ReservaBot con tu Google Calendar, solo creamos, movemos o borramos los eventos de tus citas. No vemos ni tocamos nada más de tu cuenta de Google.</li>
         <li>Nuestra página web pública no usa cookies ni herramientas de analítica; solo carga las tipografías desde Google.</li>
         <li>Puedes escribirnos a <a href="mailto:johandarioalarcon@gmail.com"><strong>johandarioalarcon@gmail.com</strong></a> para conocer, actualizar, corregir o eliminar tus datos.</li>
       </ul>
@@ -101,7 +101,7 @@
       <li>Un identificador aleatorio (UUID) que se guarda en el navegador del cliente.</li>
       <li>La suscripción a notificaciones push del navegador, solo si el cliente la autoriza.</li>
       <li>Si el negocio le vende un paquete o membresía prepagada: el nombre del plan, el valor pagado, el medio de pago y los servicios que va usando.</li>
-      <li>Si el cliente lo autoriza desde un celular Android: la autorización de Google Calendar (guardada cifrada) y el identificador de los eventos de sus citas. Ver la sección 7.</li>
+      <li>Si el cliente lo autoriza desde su celular: la autorización de Google Calendar (guardada cifrada) y el identificador de los eventos de sus citas. Ver la sección 7.</li>
       <li>El punto en el que quedó su conversación en el chat (por ejemplo, qué servicio ya eligió), para poder retomar donde iba.</li>
       <li>Una marca interna que el negocio puede activar si decide bloquear a un cliente que abusa del agendamiento.</li>
     </ul>
@@ -147,7 +147,7 @@
     <p>Las notificaciones son solo sobre citas. No las usamos para enviar publicidad de ReservaBot.</p>
 
     <h2>7. Google Calendar (datos de tu cuenta de Google)</h2>
-    <p>En celulares Android, después de agendar, el cliente final puede tocar <strong>«Que Google Calendar me recuerde la cita»</strong>. Solo si lo toca y da su permiso en la pantalla de Google, ReservaBot se conecta a su Google Calendar. Si no lo hace, su cita queda agendada igual y no se conecta nada.</p>
+    <p>Después de agendar desde el celular, el cliente final puede elegir que su cita quede en su Google Calendar: en Android con el botón <strong>«Que Google Calendar me recuerde la cita»</strong> y en iPhone con <strong>«Prefiero Google Calendar»</strong>. Solo si lo toca y da su permiso en la pantalla de Google, ReservaBot se conecta a su Google Calendar. Si no lo hace, su cita queda agendada igual y no se conecta nada.</p>
     <ul>
       <li><strong>Qué permiso pedimos:</strong> el que Google llama «consultar, crear, modificar y borrar eventos en los calendarios de Google de los que seas propietario». Es el permiso más limitado de Google que permite crear un evento con sus recordatorios, y solo alcanza los calendarios que son tuyos, no los que otras personas comparten contigo.</li>
       <li><strong>Para qué lo usamos:</strong> únicamente para crear en tu calendario un evento por cada cita que agendas en el negocio (con fecha, hora, lugar, descripción y recordatorios), actualizar ese mismo evento si la cita se reprograma y borrarlo si se cancela.</li>
